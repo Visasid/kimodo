@@ -38,11 +38,14 @@ def compute_model_constraints_lst(
     skel_slice = model_skeleton.get_skel_slice(session.skeleton) if use_skel_slice else None
 
     dense_smooth_root_pos_2d = None
-    if session.constraints["2D Root"].dense_path:
-        # get the full 2d root
-        dense_smooth_root_pos_2d = session.constraints["2D Root"].get_constraint_info(device=device)["root_pos"][
-            :, [0, 2]
-        ]
+    root_constraint = session.constraints.get("2D Root")
+
+    if root_constraint is not None and root_constraint.dense_path:
+    	root_info = root_constraint.get_constraint_info(device=device)
+    	root_pos = root_info.get("root_pos")
+
+    	if root_pos is not None and root_pos.numel() > 0:
+        	dense_smooth_root_pos_2d = root_pos[:, [0, 2]]
 
     model_constraints = []
     for track_name, constraint in session.constraints.items():
