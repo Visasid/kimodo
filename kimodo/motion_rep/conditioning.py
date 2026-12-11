@@ -25,7 +25,9 @@ def build_condition_dicts(constraints_lst: list):
     index_dict = defaultdict(list)
     data_dict = defaultdict(list)
     for constraint in constraints_lst:
-        constraint.update_constraints(data_dict, index_dict)
+    	if len(constraint.frame_indices) == 0:
+        	continue
+    	constraint.update_constraints(data_dict, index_dict)
     return index_dict, data_dict
 
 
